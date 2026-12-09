@@ -24,6 +24,30 @@
           "value": "该题考察二元正系数多项式在两个变量都取开上半平面值时非零，能否保证其系数 Toeplitz 矩阵的每个子式的根都位于闭左半平面。"
         }
       },
+      "review": {
+        "boundary_cases": "The zero coefficients outside the support and the below-diagonal zeros are explicit or follow from Polynomial.coeff. Structural zero minors have an empty root multiset, the size-zero determinant is 1, and roots on the imaginary axis are allowed.",
+        "correspondence": {
+          "conclusion": "Every determinant of a finite square submatrix is a Hurwitz-stable polynomial in x, with every complex root in the closed left half-plane under the stated root convention.",
+          "correspondence": "Outer coefficients give the f_j(x) of matrix (5), the entry function implements the column-minus-row offset, and the two increasing selections give precisely the finite square minors in their matrix order.",
+          "definitions": "Definition 1 gives U₂, P₂⁺ and H₁. The target implements U₂ by nested complex evaluation, P₂⁺ by positivity on the support as illustrated by Remark 9, and H₁ by a root-real-part inequality. https://arxiv.org/pdf/0808.1850v1#page=1 https://arxiv.org/pdf/0808.1850v1#page=5",
+          "hypotheses": "The polynomial is real and bivariate, nonvanishing when both complex arguments lie in the open upper half-plane, and strictly positive on its coefficient support. The independently selected row and column maps are strictly increasing.",
+          "reviewer": "site-review-e6IDOnv-atJ4HFwrzZZgVgOdev8bZpDfkBkai0OJwv0",
+          "scope": "The target registers the affirmative assertion of Question 10. Remark 9 relates Question 9 to its Hankel subfamily. The archived refutation provides one nonzero witness for the full negation of Question 10. https://arxiv.org/pdf/0808.1850v1#page=4 https://arxiv.org/pdf/0808.1850v1#page=5 https://github.com/the-omega-institute/trureturing/blob/0bfd2147cbda680ea2e9b4872abf86ad8ca7d1e5/D5/S3/Zeros/FiskToeplitzRefutation.lean#L162",
+          "source_statement": "Steve Fisk asks in Question 10 whether matrix (5), formed from the coefficients in y of an input in P₂⁺, is totally stable, explicitly requiring every minor to be a stable polynomial. https://arxiv.org/pdf/0808.1850v1#page=4"
+        },
+        "dependencies": "The frozen target imports Mathlib polynomial roots, the complex upper-half-plane set, and the finite matrix determinant. The proposed Solution.lean directly imports the pinned TrureTuring module and cites its public theorem.",
+        "domains": "The coefficient ring for a minor is Polynomial ℝ in x. The input is an outer polynomial in y over that ring. Matrix indices are natural numbers, finite selection domains are Fin n, and roots are taken over ℂ.",
+        "evidence": {
+          "audit_sha256": "558ee813033815a792984c27e3955f75a67e8a726a462313da3156231f728f5a",
+          "owner_pull_request": 1,
+          "proposal_sha256": "d00ea3f0774af88809e1df032cec5dbbd6a383f6201a0fd21629e2960ea7f57e"
+        },
+        "nonvacuity": "The constant input 1 is admissible and produces identity submatrices when rows and columns agree. The fixed disproof supplies a nonzero determinant for another admissible input.",
+        "preparer": "site-publication-6fb6e9ce036050a736b3d6bf5f8fadc7057a8904",
+        "reviewer": "site-review-e6IDOnv-atJ4HFwrzZZgVgOdev8bZpDfkBkai0OJwv0",
+        "source_sha256": "f93f59d7cb0f646b3b1583c00c4f68d18ed195a0fa1496c2dec3c8d761e6ea1e",
+        "target_digest": "7a913d0ab0de1a4410a963468411b650fc4be7aedfc4c5fc05b1a544ac75f1a5"
+      },
       "source": {
         "authors": [
           "Steve Fisk"
@@ -34,7 +58,7 @@
         "revision": "6fb6e9ce036050a736b3d6bf5f8fadc7057a8904",
         "sha256": "f93f59d7cb0f646b3b1583c00c4f68d18ed195a0fa1496c2dec3c8d761e6ea1e"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "7a913d0ab0de1a4410a963468411b650fc4be7aedfc4c5fc05b1a544ac75f1a5"
     }
   }

@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The outer coefficients vanish beyond the y-degree, and the inner coefficients vanish at absent powers of x. The nonvanishing hypothesis excludes the zero input.",
+      "clause": "bivariate-input",
+      "conclusion": "For each admissible f, the positive assertion requires Hurwitz stability of every finite minor of the coefficient-Toeplitz matrix formed from that very f.",
+      "definitions": "The outer polynomial records powers of y, so its j-th coefficient is the real polynomial f_j(x), and the i-th coefficient of f_j is the coefficient of x^i y^j.",
+      "dependencies": "The nested real polynomial type supplies finite support and coefficient extraction. The source needs these operations to interpret its expansion in powers of y.",
+      "hypotheses": "Fisk’s input hypothesis is membership in P₂⁺. PositiveUpper supplies upper-half-plane nonvanishing and strict positivity of every nonzero coefficient.",
+      "nonvacuity": "The constant polynomial 1 has positive support and evaluates to 1 at every complex pair, so the quantified input class is inhabited.",
+      "quantifiers": "The target starts with every real bivariate polynomial f and uses membership in the stipulated input class as an implication hypothesis.",
+      "scope_and_credit": "This input class comes from Steve Fisk’s Definition 1 and is used in Question 10 on page 4 of arXiv:0808.1850v1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The open upper half plane excludes the real axis for each argument. The output-root inequality permits boundary roots on the imaginary axis.",
+      "clause": "upper-half-plane-input",
+      "conclusion": "The evaluation must be nonzero at every such pair. This establishes the Upper component of the admissible input predicate used by the target.",
+      "definitions": "The inner evaluation homomorphism maps the real coefficients to complex numbers and evaluates x. The outer evaluation substitutes y using that homomorphism.",
+      "dependencies": "UpperHalfPlane.upperHalfPlaneSet expresses the imaginary-part conditions, and Polynomial.eval₂ with eval₂RingHom implements the two substitutions.",
+      "hypotheses": "The premises for testing an evaluation are strictly positive imaginary parts for both arguments, in agreement with Fisk’s open half plane.",
+      "nonvacuity": "The two evaluation domains contain the imaginary unit, and the polynomial 1 satisfies the required nonvanishing on their product.",
+      "quantifiers": "Both evaluation arguments vary independently over complex numbers, with an open-upper-half-plane hypothesis on each argument.",
+      "scope_and_credit": "The nonvanishing requirement is the d = 2 instance of U_d in Fisk’s Definition 1 on page 1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero coefficients may occur within the degree range or outside it. The predicate imposes no positive lower bound on absent terms.",
+      "clause": "positive-coefficient-support",
+      "conclusion": "Every occurring coefficient is strictly positive, and this coefficient property together with Upper certifies the input for the universal minor assertion.",
+      "definitions": "PositiveUpper conjoins Upper with the strict inequality for each coefficient on the support, written using two nested coefficient lookups.",
+      "dependencies": "Polynomial.coeff j extracts the coefficient of y^j, followed by coeff i for x^i. Both operations use the real coefficient order for the final test.",
+      "hypotheses": "The support condition interprets Fisk’s phrase “all positive coefficients” for the monomials that occur. Remark 9 treats the sparse input (x+y)^n.",
+      "nonvacuity": "The polynomial 1 satisfies the support test at its constant term and has zero coefficients at every other exponent pair.",
+      "quantifiers": "Every pair of natural exponents i and j is checked. The implication applies exactly when the coefficient of x^i y^j is nonzero.",
+      "scope_and_credit": "Fisk defines P_d⁺ in Definition 1. The support reading is consistent with his example following Question 10 in Remark 9 on page 5.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The diagonal has f₀. Below the diagonal and above the last nonzero y-coefficient band, the matrix entries are zero polynomials.",
+      "clause": "matrix-entries",
+      "conclusion": "The first row has f₀, f₁, f₂ and subsequent rows shift that sequence right by one position, as in matrix (5).",
+      "definitions": "For row r and column c on or above the diagonal, the entry is the coefficient of y^(c−r). Below the diagonal the entry is the zero polynomial in x.",
+      "dependencies": "The entry function uses Mathlib’s Matrix type and the coefficient operation on the outer polynomial. Coefficients outside the finite support vanish.",
+      "hypotheses": "The test r ≤ c guards natural subtraction, matching the displayed upper-triangular convention. The matrix construction is defined for every input f.",
+      "nonvacuity": "For the admissible input 1 the diagonal entries are 1, so matrix (5) and its minor quantifiers allow nonzero determinants.",
+      "quantifiers": "The matrix has every pair of natural row and column indices. Each finite minor draws its entries from this same infinite matrix.",
+      "scope_and_credit": "The entry pattern is Fisk’s matrix (5) on arXiv:0808.1850v1 page 4, with its rows and columns numbered from zero.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The row and column sets may differ, skip indices, or start at arbitrary offsets. At size zero the empty selections give determinant 1.",
+      "clause": "all-finite-square-minors",
+      "conclusion": "The target makes the affirmative universal assertion that this determinant is Hurwitz stable for every permitted input and pair of index sets.",
+      "definitions": "The minor is the determinant over the real polynomial ring of the matrix indexed by the selected rows R and columns C in their original order.",
+      "dependencies": "The determinant is taken with Mathlib’s finite matrix determinant on Fin n. Its entries are obtained directly from FiskQuestion10.toeplitz.",
+      "hypotheses": "The input must satisfy PositiveUpper, and the two StrictMono hypotheses ensure each row and each column appears at most once with its original ordering.",
+      "nonvacuity": "For every size, Fin.val supplies strictly increasing selections. For f = 1 and equal row and column selections the submatrix is the identity.",
+      "quantifiers": "Every natural size n is included. Independent strictly increasing maps R and C from Fin n to the natural numbers enumerate every pair of finite equal-size index sets.",
+      "scope_and_credit": "Fisk says “every minor” after matrix (5). Remark 9 identifies the Question 9 Hankel determinants as a subfamily through row reversal.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A root of real part zero is permitted. A nonzero constant and the zero polynomial have empty Mathlib root multisets in this statement.",
+      "clause": "closed-left-half-plane",
+      "conclusion": "The real part of every root must be at most zero. The non-strict inequality implements the closed left half-plane specified by H₁.",
+      "definitions": "Mapping coefficients from ℝ to ℂ and reading the complex root multiset gives the complex roots of each nonzero polynomial, with multiplicities.",
+      "dependencies": "Polynomial.map uses the natural real-to-complex algebra map, and Polynomial.roots supplies the multiset tested by this predicate.",
+      "hypotheses": "Root membership is the premise of the implication for z. There is no restriction on the degree of p or on the multiplicity of the root.",
+      "nonvacuity": "For f(x,y) = x the polynomial is admissible and the one-by-one diagonal minor is x, whose root at zero exercises the boundary inequality.",
+      "quantifiers": "For each determinant p the conclusion checks every complex z that occurs in the root multiset of p with its coefficients mapped to ℂ.",
+      "scope_and_credit": "The definition of Hurwitz stability is Fisk’s H₁ on page 1. The explicit zero-root-multiset convention belongs to the frozen formal statement.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The below-diagonal entry selected by row 1 and column 0 is always zero. The formal size-zero case contributes a separate, automatically stable constant.",
+      "clause": "zero-and-empty-minors",
+      "conclusion": "Structural zero minors satisfy the root predicate vacuously, and the empty determinant has no roots. Both cases follow the frozen README’s conventions.",
+      "definitions": "Mathlib gives the zero polynomial an empty root multiset. Matrix.det on an empty index type is the ring identity polynomial 1.",
+      "dependencies": "This treatment uses Mathlib’s definitions of the polynomial root multiset and the determinant on Fin 0. The substantive universal quantifier comes from the target.",
+      "hypotheses": "The frozen README states the zero-polynomial convention explicitly. No extra hypothesis requires determinants to be nonzero or sizes to be positive.",
+      "nonvacuity": "The admitted zero minors coexist with the nonzero five-by-five minor in the fixed TrureTuring refutation, whose root has strictly positive real part.",
+      "quantifiers": "The root test applies to all determinants selected in the target, including any structural zero determinant and the determinant of the empty minor.",
+      "scope_and_credit": "The literal paper defines H₁ by its root region and does not spell out the zero convention for Question 10. The later refutation has a nonzero witness.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "d00ea3f0774af88809e1df032cec5dbbd6a383f6201a0fd21629e2960ea7f57e",
+  "repository": "lean4human/L4H-20261209-152136-33A1-FiskQ10CoefficientToeplitzMinors",
+  "reviewer_operation": "site-review-e6IDOnv-atJ4HFwrzZZgVgOdev8bZpDfkBkai0OJwv0",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "I checked the full statement after matrix (5) on page 4 against Definition 1 on page 1 and the frozen README and Target.lean. The clauses account for the coefficient expansion, both input requirements, every Toeplitz entry, every finite square minor, and the closed-half-plane root conclusion. The frozen README explicitly extends the conventions to structural zero minors and the empty determinant. The Lean target states the affirmative universal proposition, and the fixed upstream claim has the same definitions and quantifiers. The recorded five-by-five witness gives its negation with a nonzero minor. https://arxiv.org/pdf/0808.1850v1#page=1 https://arxiv.org/pdf/0808.1850v1#page=4 https://github.com/the-omega-institute/trureturing/blob/0bfd2147cbda680ea2e9b4872abf86ad8ca7d1e5/D5/S3/Zeros/FiskToeplitzRefutation.lean#L162",
+  "source_digest": "f93f59d7cb0f646b3b1583c00c4f68d18ed195a0fa1496c2dec3c8d761e6ea1e",
+  "target_id": "proposition"
+}
