@@ -1,0 +1,111 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $f(x,y)=\\sum_{j\\ge 0} f_j(x)y^j$ belong to $P_2^+$",
+      "id": "bivariate-input",
+      "lean_fragment": "∀ f : Polynomial (Polynomial ℝ), FiskQuestion10.PositiveUpper f →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "for which $f(z,w)\\ne 0$ whenever $\\operatorname{Im} z>0$ and $\\operatorname{Im} w>0$.",
+      "id": "upper-half-plane-input",
+      "lean_fragment": "def FiskQuestion10.Upper (f : Polynomial (Polynomial ℝ)) : Prop :=\n  ∀ (x y : ℂ), x ∈ UpperHalfPlane.upperHalfPlaneSet →\n    y ∈ UpperHalfPlane.upperHalfPlaneSet →\n    f.eval₂ (Polynomial.eval₂RingHom (algebraMap ℝ ℂ) x) y ≠ 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Here $P_2^+$ consists of real bivariate polynomials whose nonzero coefficients are strictly positive",
+      "id": "positive-coefficient-support",
+      "lean_fragment": "def FiskQuestion10.PositiveUpper (f : Polynomial (Polynomial ℝ)) : Prop :=\n  FiskQuestion10.Upper f ∧ ∀ (i j : ℕ), (f.coeff j).coeff i ≠ 0 →\n    0 < (f.coeff j).coeff i",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "form its infinite coefficient-Toeplitz matrix $T_f=(t_{r,c})_{r,c\\ge 0}$, with $t_{r,c}=f_{c-r}(x)$ if $r\\le c$ and $t_{r,c}=0$ otherwise.",
+      "id": "matrix-entries",
+      "lean_fragment": "noncomputable def FiskQuestion10.toeplitz (f : Polynomial (Polynomial ℝ)) :\n    Matrix ℕ ℕ (Polynomial ℝ) :=\n  fun r c => if r ≤ c then f.coeff (c - r) else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every size $n$ the rows and columns of a minor are selected independently, each in strictly increasing order.",
+      "id": "all-finite-square-minors",
+      "lean_fragment": "noncomputable def FiskQuestion10.minor (f : Polynomial (Polynomial ℝ)) (n : ℕ)\n    (R C : Fin n → ℕ) : Polynomial ℝ :=\n  Matrix.det (fun i j : Fin n => FiskQuestion10.toeplitz f (R i) (C j))\n\n/-- Every finite ordered minor of the coefficient-Toeplitz matrix is stable. -/\ndef wishpool_target_prop : Prop :=\n  ∀ f : Polynomial (Polynomial ℝ), FiskQuestion10.PositiveUpper f →\n    ∀ (n : ℕ) (R : Fin n → ℕ) (C : Fin n → ℕ),\n      StrictMono R → StrictMono C → FiskQuestion10.HurwitzStable (FiskQuestion10.minor f n R C)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Hurwitz stability means that each complex root $\\zeta$ has $\\operatorname{Re}\\zeta\\le 0$.",
+      "id": "closed-left-half-plane",
+      "lean_fragment": "∀ z : ℂ, z ∈ (p.map (algebraMap ℝ ℂ)).roots → z.re ≤ 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The Lean target uses the polynomial root multiset convention, under which identically zero minors are allowed and the size-zero determinant is $1$.",
+      "id": "zero-and-empty-minors",
+      "lean_fragment": "/-- The complex roots lie in the closed left half plane. The root multiset\nconvention admits identically zero minors. -/\ndef FiskQuestion10.HurwitzStable (p : Polynomial ℝ) : Prop :=\n  ∀ z : ℂ, z ∈ (p.map (algebraMap ℝ ℂ)).roots → z.re ≤ 0\n\n/-- Matrix (5) uses zero-based indices. -/\nnoncomputable def FiskQuestion10.toeplitz (f : Polynomial (Polynomial ℝ)) :\n    Matrix ℕ ℕ (Polynomial ℝ) :=\n  fun r c => if r ≤ c then f.coeff (c - r) else 0\n\n/-- The determinant keeps the selected rows and columns in their given order. -/\nnoncomputable def FiskQuestion10.minor (f : Polynomial (Polynomial ℝ)) (n : ℕ)\n    (R C : Fin n → ℕ) : Polynomial ℝ :=\n  Matrix.det (fun i j : Fin n => FiskQuestion10.toeplitz f (R i) (C j))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-6fb6e9ce036050a736b3d6bf5f8fadc7057a8904",
+  "reading": {
+    "en": {
+      "contribution": "The formal target states the affirmative assertion for independently selected rows and columns of every finite size. A fixed TrureTuring declaration supplies a counterexample with a nonzero five-by-five minor whose root has real part 1/26.",
+      "credit": "Steve Fisk posed Question 10 in arXiv:0808.1850v1, page 4. TrureTuring supplies the fixed Lean refutation. Its dossier records an independent written counterexample by PrincipiaMathOrg. https://arxiv.org/pdf/0808.1850v1#page=4 https://github.com/the-omega-institute/trureturing/blob/0bfd2147cbda680ea2e9b4872abf86ad8ca7d1e5/D5/S3/Zeros/FiskToeplitzRefutation.lean#L162 https://github.com/PrincipiaMathOrg/math-solutions/blob/47371706c400c79d06e3fb62190fcf6f7a725c85/site-backup/mathdb-380286/mathdb-380286-solution.tex",
+      "motivation": "Question 10 asks whether upper-half-plane nonvanishing and positive coefficients of a real bivariate polynomial force every finite coefficient-Toeplitz minor to have its roots in the closed left half-plane.",
+      "statement": "Let $f(x,y)=\\sum_{j\\ge 0} f_j(x)y^j$ belong to $P_2^+$ and form its infinite coefficient-Toeplitz matrix $T_f=(t_{r,c})_{r,c\\ge 0}$, with $t_{r,c}=f_{c-r}(x)$ if $r\\le c$ and $t_{r,c}=0$ otherwise. Is $T_f$ totally stable, meaning that every finite square minor is a Hurwitz-stable polynomial in $x$?",
+      "title": "Hurwitz Stability of Coefficient-Toeplitz Minors (Fisk, Question 10)"
+    },
+    "zh": {
+      "contribution": "冻结目标保留原题的全称肯定命题，覆盖任意有限阶数和独立选取的行列。TrureTuring 的固定 Lean 声明给出一个非零五阶反例子式，其中一根的实部为 1/26。",
+      "credit": "Steve Fisk 在 arXiv:0808.1850v1 第 4 页提出第十题。TrureTuring 提供固定的 Lean 否证，其题源档案另记录 PrincipiaMathOrg 的独立书面反例。https://arxiv.org/pdf/0808.1850v1#page=4 https://github.com/the-omega-institute/trureturing/blob/0bfd2147cbda680ea2e9b4872abf86ad8ca7d1e5/D5/S3/Zeros/FiskToeplitzRefutation.lean#L162 https://github.com/PrincipiaMathOrg/math-solutions/blob/47371706c400c79d06e3fb62190fcf6f7a725c85/site-backup/mathdb-380286/mathdb-380286-solution.tex",
+      "motivation": "第十题考察实系数二元多项式的开上半平面非消失性与支撑上的系数正性，能否保证其系数 Toeplitz 矩阵的每个有限子式的根都位于闭左半平面。",
+      "statement": "设 $f(x,y)=\\sum_{j\\ge 0} f_j(x)y^j$ 属于 $P_2^+$。构造无限系数 Toeplitz 矩阵 $T_f=(t_{r,c})_{r,c\\ge 0}$。当 $r\\le c$ 时，$t_{r,c}=f_{c-r}(x)$，否则 $t_{r,c}=0$。$T_f$ 是否全稳定，即每个有限方阵子式的行列式作为 $x$ 的多项式是否都 Hurwitz 稳定？",
+      "title": "系数 Toeplitz 矩阵子式的 Hurwitz 稳定性（Fisk 第 10 题）"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-152136-33A1-FiskQ10CoefficientToeplitzMinors",
+  "review_scope": {
+    "boundary_cases": "The zero coefficients outside the support and the below-diagonal zeros are explicit or follow from Polynomial.coeff. Structural zero minors have an empty root multiset, the size-zero determinant is 1, and roots on the imaginary axis are allowed.",
+    "correspondence": {
+      "conclusion": "Every determinant of a finite square submatrix is a Hurwitz-stable polynomial in x, with every complex root in the closed left half-plane under the stated root convention.",
+      "correspondence": "Outer coefficients give the f_j(x) of matrix (5), the entry function implements the column-minus-row offset, and the two increasing selections give precisely the finite square minors in their matrix order.",
+      "definitions": "Definition 1 gives U₂, P₂⁺ and H₁. The target implements U₂ by nested complex evaluation, P₂⁺ by positivity on the support as illustrated by Remark 9, and H₁ by a root-real-part inequality. https://arxiv.org/pdf/0808.1850v1#page=1 https://arxiv.org/pdf/0808.1850v1#page=5",
+      "hypotheses": "The polynomial is real and bivariate, nonvanishing when both complex arguments lie in the open upper half-plane, and strictly positive on its coefficient support. The independently selected row and column maps are strictly increasing.",
+      "reviewer": "site-review-e6IDOnv-atJ4HFwrzZZgVgOdev8bZpDfkBkai0OJwv0",
+      "scope": "The target registers the affirmative assertion of Question 10. Remark 9 relates Question 9 to its Hankel subfamily. The archived refutation provides one nonzero witness for the full negation of Question 10. https://arxiv.org/pdf/0808.1850v1#page=4 https://arxiv.org/pdf/0808.1850v1#page=5 https://github.com/the-omega-institute/trureturing/blob/0bfd2147cbda680ea2e9b4872abf86ad8ca7d1e5/D5/S3/Zeros/FiskToeplitzRefutation.lean#L162",
+      "source_statement": "Steve Fisk asks in Question 10 whether matrix (5), formed from the coefficients in y of an input in P₂⁺, is totally stable, explicitly requiring every minor to be a stable polynomial. https://arxiv.org/pdf/0808.1850v1#page=4"
+    },
+    "dependencies": "The frozen target imports Mathlib polynomial roots, the complex upper-half-plane set, and the finite matrix determinant. The proposed Solution.lean directly imports the pinned TrureTuring module and cites its public theorem.",
+    "domains": "The coefficient ring for a minor is Polynomial ℝ in x. The input is an outer polynomial in y over that ring. Matrix indices are natural numbers, finite selection domains are Fin n, and roots are taken over ℂ.",
+    "nonvacuity": "The constant input 1 is admissible and produces identity submatrices when rows and columns agree. The fixed disproof supplies a nonzero determinant for another admissible input.",
+    "preparer": "site-publication-6fb6e9ce036050a736b3d6bf5f8fadc7057a8904",
+    "reviewer": "site-review-e6IDOnv-atJ4HFwrzZZgVgOdev8bZpDfkBkai0OJwv0",
+    "source_sha256": "f93f59d7cb0f646b3b1583c00c4f68d18ed195a0fa1496c2dec3c8d761e6ea1e",
+    "target_digest": "7a913d0ab0de1a4410a963468411b650fc4be7aedfc4c5fc05b1a544ac75f1a5"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Steve Fisk"
+    ],
+    "locator": "PDF and printed p. 4, Question 10, matrix (5) and the sentence immediately after it. Definition 1 on p. 1 gives the polynomial classes.",
+    "path": "README.md",
+    "prior_credit": "Steve Fisk posed Question 10 in arXiv:0808.1850v1. The cited TrureTuring declaration refutes the assertion by exhibiting an admissible input and a nonzero five-by-five minor with a complex root of real part 1/26. The TrureTuring dossier also records an independent counterexample by PrincipiaMathOrg using different affine factors.",
+    "revision": "6fb6e9ce036050a736b3d6bf5f8fadc7057a8904",
+    "sha256": "f93f59d7cb0f646b3b1583c00c4f68d18ed195a0fa1496c2dec3c8d761e6ea1e"
+  },
+  "source_digest": "f93f59d7cb0f646b3b1583c00c4f68d18ed195a0fa1496c2dec3c8d761e6ea1e",
+  "sources": {
+    "README.md": {
+      "sha256": "f93f59d7cb0f646b3b1583c00c4f68d18ed195a0fa1496c2dec3c8d761e6ea1e"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Algebra.Polynomial.Roots\nimport Mathlib.Analysis.Complex.UpperHalfPlane.Basic\nimport Mathlib.LinearAlgebra.Matrix.Determinant.Basic\n\n/-! Steve Fisk, arXiv:0808.1850v1, Question 10 and matrix (5). -/\n\n/-- The outer variable is `y` and the coefficient variable is `x`. -/\ndef FiskQuestion10.Upper (f : Polynomial (Polynomial ℝ)) : Prop :=\n  ∀ (x y : ℂ), x ∈ UpperHalfPlane.upperHalfPlaneSet →\n    y ∈ UpperHalfPlane.upperHalfPlaneSet →\n    f.eval₂ (Polynomial.eval₂RingHom (algebraMap ℝ ℂ) x) y ≠ 0\n\n/-- The class `P₂⁺` in Definition 1. -/\ndef FiskQuestion10.PositiveUpper (f : Polynomial (Polynomial ℝ)) : Prop :=\n  FiskQuestion10.Upper f ∧ ∀ (i j : ℕ), (f.coeff j).coeff i ≠ 0 →\n    0 < (f.coeff j).coeff i\n\n/-- The complex roots lie in the closed left half plane. The root multiset\nconvention admits identically zero minors. -/\ndef FiskQuestion10.HurwitzStable (p : Polynomial ℝ) : Prop :=\n  ∀ z : ℂ, z ∈ (p.map (algebraMap ℝ ℂ)).roots → z.re ≤ 0\n\n/-- Matrix (5) uses zero-based indices. -/\nnoncomputable def FiskQuestion10.toeplitz (f : Polynomial (Polynomial ℝ)) :\n    Matrix ℕ ℕ (Polynomial ℝ) :=\n  fun r c => if r ≤ c then f.coeff (c - r) else 0\n\n/-- The determinant keeps the selected rows and columns in their given order. -/\nnoncomputable def FiskQuestion10.minor (f : Polynomial (Polynomial ℝ)) (n : ℕ)\n    (R C : Fin n → ℕ) : Polynomial ℝ :=\n  Matrix.det (fun i j : Fin n => FiskQuestion10.toeplitz f (R i) (C j))\n\n/-- Every finite ordered minor of the coefficient-Toeplitz matrix is stable. -/\ndef wishpool_target_prop : Prop :=\n  ∀ f : Polynomial (Polynomial ℝ), FiskQuestion10.PositiveUpper f →\n    ∀ (n : ℕ) (R : Fin n → ℕ) (C : Fin n → ℕ),\n      StrictMono R → StrictMono C → FiskQuestion10.HurwitzStable (FiskQuestion10.minor f n R C)\n",
+    "state": "preparing",
+    "target_digest": "7a913d0ab0de1a4410a963468411b650fc4be7aedfc4c5fc05b1a544ac75f1a5"
+  },
+  "target_id": "proposition"
+}
